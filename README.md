@@ -21,7 +21,7 @@ Autor: Jeremy Suárez · Semestre 2026-II
 | Página interactiva | https://suarezzzz7.github.io/An-lisis-de-algoritmos-/ |
 | Código en Python con pruebas | [`codigo/`](codigo) |
 | Guía de estudio (PDF, 14 páginas) | [`guia/Guia_de_estudio_Cuatro_Algoritmos.pdf`](guia/Guia_de_estudio_Cuatro_Algoritmos.pdf) |
-| Diapositivas (PowerPoint, 35) | [`exposicion/Exposicion_Cuatro_Algoritmos.pptx`](exposicion/Exposicion_Cuatro_Algoritmos.pptx) |
+| Diapositivas (35) | **[Ver en línea](https://suarezzzz7.github.io/An-lisis-de-algoritmos-/diapositivas.html)** · [PDF](exposicion/Exposicion_Cuatro_Algoritmos.pdf) · [PowerPoint](exposicion/Exposicion_Cuatro_Algoritmos.pptx) |
 
 ## Los cuatro algoritmos
 
@@ -98,7 +98,7 @@ Las pruebas se ejecutan solas con GitHub Actions en cada cambio (Python 3.10 y 3
 ├── codigo/          algoritmos en Python, pruebas y mediciones
 ├── docs/            página interactiva (GitHub Pages) y capturas
 ├── guia/            guía de estudio en PDF y su fuente HTML
-├── exposicion/      diapositivas de la exposición
+├── exposicion/      diapositivas de la exposición (PowerPoint y PDF)
 ├── .github/         flujo de pruebas automáticas
 └── LICENSE          licencia MIT
 ```
