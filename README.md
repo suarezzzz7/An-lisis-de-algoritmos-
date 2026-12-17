@@ -7,6 +7,7 @@ Expositor: Jeremy Suárez · Semestre 2026-II
 
 | Recurso | Enlace |
 | --- | --- |
+| Video de la exposición | https://youtu.be/fvtrbhT5C5c |
 | Página interactiva | https://suarezzzz7.github.io/An-lisis-de-algoritmos-/ |
 | Código en Python | [`codigo/`](codigo) |
 | Guía de estudio (PDF) | [`guia/Guia_de_estudio_Cuatro_Algoritmos.pdf`](guia/Guia_de_estudio_Cuatro_Algoritmos.pdf) |
