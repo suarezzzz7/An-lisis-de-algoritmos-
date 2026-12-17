@@ -10,7 +10,7 @@ Expositor: Jeremy Suárez · Semestre 2026-II
 | Página interactiva | https://suarezzzz7.github.io/An-lisis-de-algoritmos-/ |
 | Código en Python | [`codigo/`](codigo) |
 | Guía de estudio (PDF) | [`guia/Guia_de_estudio_Cuatro_Algoritmos.pdf`](guia/Guia_de_estudio_Cuatro_Algoritmos.pdf) |
-| Diapositivas y guion | [`exposicion/`](exposicion) |
+| Diapositivas | [`exposicion/`](exposicion) |
 
 ## Los cuatro algoritmos y sus ejercicios
 
@@ -53,7 +53,7 @@ Las pruebas comprueban todas las cifras de la exposición y además comparan cad
 codigo/       mergesort.py, huffman.py, levenshtein.py, sudoku_backtracking.py, test_algoritmos.py
 docs/         página interactiva (GitHub Pages)
 guia/         guía de estudio en PDF y su fuente HTML
-exposicion/   diapositivas (PowerPoint, 35 diapositivas) y guion
+exposicion/   diapositivas (PowerPoint, 35 diapositivas)
 ```
 
 ## Referencias
