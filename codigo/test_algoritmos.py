@@ -54,6 +54,28 @@ class TestHuffman(unittest.TestCase):
         self.assertEqual(huffman.decodificar(bits, raiz), "PIURA")
 
 
+    def test_casos_borde(self):
+        with self.assertRaises(ValueError):
+            huffman.construir_arbol("")
+        raiz, uniones = huffman.construir_arbol("AAAA")      # un solo símbolo
+        self.assertEqual(uniones, [])
+        self.assertEqual(huffman.decodificar(huffman.codificar("AAAA", huffman.codigos(raiz)), raiz), "AAAA")
+
+    def test_aleatorio_vuelta_y_limite_de_shannon(self):
+        rnd = random.Random(11)
+        for _ in range(200):
+            texto = "".join(rnd.choice("ABCDEFG") for _ in range(rnd.randint(2, 60)))
+            if len(set(texto)) < 2:
+                continue
+            raiz, _ = huffman.construir_arbol(texto)
+            bits = huffman.codificar(texto, huffman.codigos(raiz))
+            self.assertEqual(huffman.decodificar(bits, raiz), texto)
+            prom = len(bits) / len(texto)
+            h = huffman.entropia(texto)
+            self.assertGreaterEqual(prom, h - 1e-9)          # nunca baja de la entropía
+            self.assertLess(prom, h + 1)                     # y queda a menos de 1 bit
+
+
 class TestLevenshtein(unittest.TestCase):
     def test_ejercicios(self):
         self.assertEqual(lv.levenshtein("CASA", "CALLE"), 3)
@@ -70,6 +92,22 @@ class TestLevenshtein(unittest.TestCase):
             self.assertEqual(lv.levenshtein(a, b), lv.tabla_levenshtein(a, b)[-1][-1])
 
 
+    def test_propiedades_de_distancia(self):
+        rnd = random.Random(5)
+        pal = lambda: "".join(rnd.choice("ABC") for _ in range(rnd.randint(0, 7)))
+        for _ in range(200):
+            a, b, c = pal(), pal(), pal()
+            self.assertEqual(lv.levenshtein(a, a), 0)
+            self.assertEqual(lv.levenshtein(a, b), lv.levenshtein(b, a))                      # simetría
+            self.assertLessEqual(lv.levenshtein(a, c), lv.levenshtein(a, b) + lv.levenshtein(b, c))  # triangular
+            self.assertLessEqual(lv.damerau_levenshtein(a, b), lv.levenshtein(a, b))
+            self.assertGreaterEqual(lv.levenshtein(a, b), abs(len(a) - len(b)))
+
+    def test_variante_restringida(self):
+        self.assertEqual(lv.damerau_levenshtein("CA", "AC"), 1)
+        self.assertEqual(lv.damerau_levenshtein("CA", "ABC"), 3)
+
+
 class TestSudoku(unittest.TestCase):
     def test_inkala(self):
         g0 = sb.leer(sb.INKALA)
@@ -84,6 +122,18 @@ class TestSudoku(unittest.TestCase):
         for f in range(9):
             self.assertEqual(sorted(g1[f * 9:f * 9 + 9]), list(range(1, 10)))
             self.assertEqual(sorted(g1[f::9]), list(range(1, 10)))
+
+
+    def test_entradas_invalidas(self):
+        with self.assertRaises(ValueError):
+            sb.leer("123")                                   # faltan casillas
+        repetido = sb.leer("11" + "0" * 79)                  # dos 1 en la fila 1
+        with self.assertRaises(ValueError):
+            sb.Resolvedor().resolver(repetido)
+
+    def test_sin_solucion(self):
+        g = sb.leer("12345678" + "0" * 9 + "9" + "0" * 63)   # la casilla (1, 9) no admite ningún valor
+        self.assertFalse(sb.Resolvedor().resolver(g))
 
 
 class TestReinas(unittest.TestCase):

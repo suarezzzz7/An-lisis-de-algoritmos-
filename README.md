@@ -8,8 +8,8 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-1E4A7A)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-3A4A5E)](LICENSE)
 
-Curso: Análisis de Algoritmos · Programa de Ingeniería Informática · Universidad Nacional de Piura
-Autor: Jeremy Suárez · Semestre 2026-II
+**Curso:** Análisis de Algoritmos · Programa de Ingeniería Informática · Universidad Nacional de Piura<br>
+**Autor:** Jeremy Suárez · **Docente:** Walter Richard Paiva Ayala · **Semestre:** 2026-II
 
 [![Página interactiva](docs/img/inicio.jpg)](https://suarezzzz7.github.io/An-lisis-de-algoritmos-/)
 
@@ -66,7 +66,7 @@ python huffman.py              # uniones, códigos y bits
 python levenshtein.py          # tablas y sugerencias
 python sudoku_backtracking.py  # Sudoku de Inkala con y sin MRV
 python benchmark.py            # mediciones de complejidad
-python -m unittest -v          # 9 pruebas automáticas
+python -m unittest -v          # 15 pruebas automáticas
 ```
 
 Las pruebas se ejecutan solas con GitHub Actions en cada cambio (Python 3.10 y 3.12).

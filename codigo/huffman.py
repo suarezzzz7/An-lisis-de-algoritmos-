@@ -34,6 +34,8 @@ def construir_arbol(texto: str) -> tuple[Nodo, list[tuple[str, int, str, int, in
     En cada paso se sacan del montículo los DOS nodos de menor peso y se unen:
     esa es la decisión voraz, y nunca se deshace.
     """
+    if not texto:
+        raise ValueError("el texto está vacío: no hay símbolos que codificar")
     frec = Counter(texto)
     contador = count()
     heap = [Nodo(f, next(contador), s) for s, f in sorted(frec.items(), key=lambda kv: (kv[1], kv[0]))]

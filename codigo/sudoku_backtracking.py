@@ -36,6 +36,27 @@ def opciones(g: list[int], p: int) -> list[int]:
     return [v for v in range(1, 10) if v not in usados]
 
 
+def validar(g: list[int]) -> None:
+    """Comprueba que el tablero tenga 81 casillas con valores 0 a 9 y que los
+    números dados no se repitan en su fila, columna o bloque.
+
+    Sin esta revisión, un tablero imposible haría que el backtracking recorra
+    un árbol enorme antes de responder que no hay solución.
+    """
+    if len(g) != 81:
+        raise ValueError(f"el Sudoku debe tener 81 casillas, tiene {len(g)}")
+    if any(not 0 <= v <= 9 for v in g):
+        raise ValueError("cada casilla debe valer 0 (vacía) o de 1 a 9")
+    for p, v in enumerate(g):
+        if v:
+            g[p] = 0
+            repetido = v not in opciones(g, p)
+            g[p] = v
+            if repetido:
+                f, c = divmod(p, 9)
+                raise ValueError(f"el {v} de la fila {f + 1}, columna {c + 1} se repite en su fila, columna o bloque")
+
+
 class Resolvedor:
     def __init__(self, mrv: bool = True, contar_soluciones: bool = False):
         self.mrv = mrv
@@ -45,6 +66,11 @@ class Resolvedor:
         self.soluciones: list[list[int]] = []
 
     def resolver(self, g: list[int]) -> bool:
+        """Revisa el tablero y lo resuelve en el lugar. Devuelve True si encontró solución."""
+        validar(g)
+        return self._buscar(g)
+
+    def _buscar(self, g: list[int]) -> bool:
         vacias = [p for p in range(81) if g[p] == 0]
         if not vacias:
             self.soluciones.append(g[:])
@@ -56,7 +82,7 @@ class Resolvedor:
         for v in opciones(g, p):
             g[p] = v                          # elegir
             self.colocados += 1
-            if self.resolver(g):              # explorar
+            if self._buscar(g):               # explorar
                 return True
             g[p] = 0                          # deshacer
             self.retrocesos += 1
@@ -64,7 +90,12 @@ class Resolvedor:
 
 
 def leer(cadena: str) -> list[int]:
-    return [int(ch) if ch.isdigit() else 0 for ch in cadena.replace(".", "0") if ch.isdigit() or ch == "."]
+    """Convierte un texto de 81 dígitos (0 o «.» para las vacías) en una lista.
+    Ignora espacios, saltos de línea y separadores como «|» o «-»."""
+    g = [int(ch) for ch in cadena.replace(".", "0") if ch.isdigit()]
+    if len(g) != 81:
+        raise ValueError(f"se esperaban 81 casillas y se leyeron {len(g)}")
+    return g
 
 
 def mostrar(g: list[int]) -> str:

@@ -43,7 +43,14 @@ def levenshtein(a: str, b: str) -> int:
 
 
 def damerau_levenshtein(a: str, b: str) -> int:
-    """Igual que Levenshtein, pero intercambiar dos letras vecinas cuesta 1 (Damerau, 1964)."""
+    """Igual que Levenshtein, pero intercambiar dos letras vecinas cuesta 1 (Damerau, 1964).
+
+    Es la variante restringida, también llamada OSA (alineamiento óptimo de
+    cadenas): cada tramo del texto se edita una sola vez. Por eso
+    damerau_levenshtein("CA", "ABC") da 3; la versión sin restricción da 2
+    (CA → AC → ABC). Para corregir errores de tipeo, como ALGORTIMO, ambas
+    coinciden, y la restringida es la que usan la mayoría de correctores.
+    """
     m, n = len(a), len(b)
     D = [[0] * (n + 1) for _ in range(m + 1)]
     for i in range(m + 1):
