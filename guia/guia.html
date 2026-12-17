@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía de estudio · Cuatro algoritmos</title>
+<style>
+@page{size:A4;margin:22mm 20mm 20mm 20mm}
+body{font:11pt/1.5 Lato,Calibri,Arial,sans-serif;color:#1F2937;margin:0}
+h1{font-size:28pt;color:#fff;margin:0 0 8pt;line-height:1.1}
+h2{font-size:19pt;color:#0B2545;margin:0 0 6pt;padding-top:4pt;border-bottom:3px solid #C9A45C;padding-bottom:4pt;page-break-after:avoid}
+h3{font-size:13pt;color:#0B2545;margin:16pt 0 4pt;page-break-after:avoid}
+h4{font-size:11.5pt;color:#8A6516;margin:10pt 0 2pt;page-break-after:avoid}
+p{margin:4pt 0 7pt;text-align:justify}
+.cover{background:#0B2545;color:#fff;height:250mm;margin:-22mm -20mm 0;padding:40mm 22mm 0;box-sizing:border-box;page-break-after:always}
+.cover .eb{color:#C9A45C;font-weight:700;letter-spacing:.14em;font-size:10pt;text-transform:uppercase}
+.cover .sub{color:#C9D3E0;font-size:14pt;max-width:140mm}
+.cover .meta{margin-top:60mm;color:#B9C4D3;font-size:11pt;line-height:1.7}
+.chap{page-break-before:always}
+table{border-collapse:collapse;width:100%;margin:6pt 0 10pt;font-size:10pt;page-break-inside:avoid}
+th{background:#0B2545;color:#fff;text-align:left;padding:5pt 7pt}
+td{padding:4pt 7pt;border-bottom:1px solid #D5DCE6}
+tr:nth-child(even) td{background:#F1F4F8}
+.mono,code,pre{font-family:"JetBrains Mono","Courier New",monospace}
+pre{background:#0B2545;color:#E8EEF6;padding:9pt 11pt;border-radius:6pt;font-size:8.8pt;line-height:1.4;white-space:pre-wrap;page-break-inside:avoid}
+code{background:#E3EAF3;padding:0 3pt;border-radius:3pt;font-size:9.5pt}
+.box{background:#F1F4F8;border-left:4pt solid #C9A45C;padding:7pt 11pt;margin:8pt 0;page-break-inside:avoid}
+.box b:first-child{color:#0B2545}
+.key{background:#0B2545;color:#fff;padding:8pt 12pt;border-radius:6pt;margin:8pt 0;page-break-inside:avoid}
+.key b{color:#C9A45C}
+ol,ul{margin:3pt 0 8pt 16pt;padding:0}li{margin-bottom:3pt}
+.grid td,.grid th{text-align:center;padding:3pt;font-family:"JetBrains Mono",monospace;font-size:9.5pt;width:26pt}
+.grid td.p{background:#C9A45C;color:#0B2545;font-weight:700}
+.toc td{border:0;padding:3pt 4pt;background:none!important}
+.refs p{padding-left:24pt;text-indent:-24pt;text-align:left}
+.small{font-size:9.5pt;color:#5B6472}
+</style></head><body>
+
+<section class="cover">
+  <div class="eb">Análisis de Algoritmos · Universidad Nacional de Piura</div>
+  <h1>Guía de estudio: cuatro algoritmos, cuatro formas de pensar</h1>
+  <p class="sub">Mergesort, codificación de Huffman, distancia de Levenshtein y backtracking: teoría, método para desarrollarlos paso a paso, ejercicios resueltos y ejercicios propuestos con respuestas.</p>
+  <div class="meta">Expositor: Jeremy Suárez<br>Programa de Ingeniería Informática · Curso: Análisis de Algoritmos<br>Semestre 2026-II<br>Página interactiva y código: github.com/suarezzzz7/An-lisis-de-algoritmos-</div>
+</section>
+
+<h2>Contenido</h2>
+<table class="toc">
+<tr><td>1.</td><td>Cómo usar esta guía y conceptos previos</td></tr>
+<tr><td>2.</td><td>Mergesort (divide y vencerás)</td></tr>
+<tr><td>3.</td><td>Codificación de Huffman (algoritmo voraz)</td></tr>
+<tr><td>4.</td><td>Distancia de Levenshtein (programación dinámica)</td></tr>
+<tr><td>5.</td><td>Backtracking (vuelta atrás)</td></tr>
+<tr><td>6.</td><td>Comparación de las cuatro estrategias</td></tr>
+<tr><td>7.</td><td>Ejercicios propuestos</td></tr>
+<tr><td>8.</td><td>Respuestas de los ejercicios propuestos</td></tr>
+<tr><td>9.</td><td>Referencias</td></tr>
+</table>
+
+<h3>1. Cómo usar esta guía</h3>
+<p>Cada capítulo sigue el mismo orden: el problema que resuelve el algoritmo, la idea central, el método para desarrollarlo a mano, el ejercicio de la exposición resuelto paso a paso, un segundo ejercicio resuelto distinto, el análisis de complejidad y el código. Todos los números de esta guía se obtuvieron ejecutando los programas de la carpeta <code>codigo</code> del repositorio, que además tiene pruebas automáticas (<code>python -m unittest</code>).</p>
+<h3>Conceptos previos</h3>
+<table>
+<tr><th>Concepto</th><th>Qué significa</th></tr>
+<tr><td>Notación O, Θ</td><td>O(f) acota el crecimiento por arriba; Θ(f) lo acota por arriba y por abajo (crecimiento exacto salvo constantes).</td></tr>
+<tr><td>Divide y vencerás</td><td>Partir el problema en subproblemas <b>independientes</b>, resolverlos y combinar las respuestas.</td></tr>
+<tr><td>Algoritmo voraz</td><td>En cada paso tomar la decisión que parece mejor en ese momento y no deshacerla nunca.</td></tr>
+<tr><td>Programación dinámica</td><td>Subproblemas que se <b>repiten</b>: se resuelve cada uno una sola vez y se guarda en una tabla.</td></tr>
+<tr><td>Backtracking</td><td>Construir la solución decisión por decisión y retroceder cuando una decisión lleva a un callejón sin salida; podar ramas imposibles.</td></tr>
+<tr><td>Teorema maestro</td><td>Para T(n) = a·T(n/b) + f(n): si f(n) = Θ(n<sup>log_b a</sup>), entonces T(n) = Θ(n<sup>log_b a</sup> · log n).</td></tr>
+</table>
+
+<!-- ===================== MERGESORT ===================== -->
+<section class="chap">
+<h2>2. Mergesort (divide y vencerás)</h2>
+<p><b>Problema.</b> Ordenar una lista de n elementos. Como aplicación adicional, contar las <b>inversiones</b>: pares (i, j) con i &lt; j y a[i] &gt; a[j], es decir, pares que están al revés. El número de inversiones mide qué tan desordenada está la lista.</p>
+<p><b>Idea.</b> Propuesto por John von Neumann en 1945. Tiene tres fases: <b>dividir</b> la lista en dos mitades; <b>conquistar</b> ordenando cada mitad con el mismo algoritmo (recursión); y <b>combinar</b> mezclando las dos mitades ordenadas, comparando siempre solo el primer elemento de cada una.</p>
+
+<h3>Método para desarrollarlo a mano</h3>
+<ol>
+<li>Dibuja el árbol de división: parte la lista a la mitad hasta llegar a elementos sueltos (log₂ n niveles).</li>
+<li>Sube nivel por nivel mezclando pares de listas. En cada mezcla usa dos punteros, uno por lista.</li>
+<li>Compara los elementos apuntados: pasa el menor al resultado y avanza su puntero (si son iguales, pasa el de la izquierda: así el algoritmo es <b>estable</b>).</li>
+<li>Si pasa un elemento de la <b>derecha</b>, suma a las inversiones la cantidad de elementos que aún quedan en la izquierda.</li>
+<li>Cuando una lista se acaba, copia el resto de la otra sin comparar.</li>
+<li>Suma inversiones y comparaciones de todos los niveles.</li>
+</ol>
+<div class="box"><b>¿Por qué se suman de golpe?</b> Si der[j] &lt; izq[i] y la izquierda está ordenada, entonces der[j] también es menor que todos los que siguen a izq[i]. Con una sola comparación se descubren len(izq) − i inversiones.</div>
+
+<h3>Ejercicio de la exposición: las notas de 16 alumnos</h3>
+<p>Lista: <span class="mono">12, 5, 17, 9, 3, 15, 8, 1, 14, 6, 11, 2, 16, 10, 4, 13</span>.</p>
+<h4>Una mezcla en detalle: [5, 9, 12, 17] con [1, 3, 8, 15]</h4>
+<table>
+<tr><th>Paso</th><th>Compara</th><th>Pasa al resultado</th><th>Inversiones sumadas</th></tr>
+<tr><td>1</td><td>5 vs 1</td><td>1 (derecha)</td><td>+4 → 4</td></tr>
+<tr><td>2</td><td>5 vs 3</td><td>3 (derecha)</td><td>+4 → 8</td></tr>
+<tr><td>3</td><td>5 vs 8</td><td>5 (izquierda)</td><td>—</td></tr>
+<tr><td>4</td><td>9 vs 8</td><td>8 (derecha)</td><td>+3 → 11</td></tr>
+<tr><td>5</td><td>9 vs 15</td><td>9 (izquierda)</td><td>—</td></tr>
+<tr><td>6</td><td>12 vs 15</td><td>12 (izquierda)</td><td>—</td></tr>
+<tr><td>7</td><td>17 vs 15</td><td>15 (derecha)</td><td>+1 → 12</td></tr>
+<tr><td>—</td><td>sobra 17</td><td>17</td><td>—</td></tr>
+</table>
+<h4>Resultado por niveles</h4>
+<table>
+<tr><th>Nivel</th><th>Listas resultantes</th><th>Inversiones</th><th>Comparaciones</th></tr>
+<tr><td>Pares (8 mezclas)</td><td class="mono">[5,12] [9,17] [3,15] [1,8] [6,14] [2,11] [10,16] [4,13]</td><td>6</td><td>8</td></tr>
+<tr><td>Grupos de 4</td><td class="mono">[5,9,12,17] [1,3,8,15] [2,6,11,14] [4,10,13,16]</td><td>10</td><td>12</td></tr>
+<tr><td>Grupos de 8</td><td class="mono">[1,3,5,8,9,12,15,17] [2,4,6,10,11,13,14,16]</td><td>18</td><td>14</td></tr>
+<tr><td>Final</td><td class="mono">[1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17]</td><td>29</td><td>15</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>63</b></td><td><b>49</b></td></tr>
+</table>
+<div class="key">Resultado: <b>63 inversiones</b> con <b>49 comparaciones</b>; revisar par por par exigiría C(16, 2) = <b>120</b> pares.</div>
+<h4>Interpretación con el coeficiente de Kendall (1938)</h4>
+<p>τ = 1 − 2·inversiones / C(n, 2) = 1 − 2·63/120 = <b>−0,05</b>. La escala va de −1 (orden totalmente invertido, 120 inversiones) a 1 (idéntico, 0 inversiones); un valor cercano a 0 indica que la lista original estaba prácticamente al azar respecto del orden correcto. Se usa para comparar rankings, por ejemplo los resultados de dos buscadores.</p>
+
+<h3>Ejercicio resuelto 2: [9, 7, 8, 3, 2, 6, 1, 5]</h3>
+<table>
+<tr><th>Nivel</th><th>Mezclas</th><th>Inversiones</th><th>Comparaciones</th></tr>
+<tr><td>Pares</td><td class="mono">[9]+[7]→[7,9] (1) · [8]+[3]→[3,8] (1) · [2]+[6]→[2,6] (0) · [1]+[5]→[1,5] (0)</td><td>2</td><td>4</td></tr>
+<tr><td>Grupos de 4</td><td class="mono">[7,9]+[3,8]→[3,7,8,9] (3) · [2,6]+[1,5]→[1,2,5,6] (3)</td><td>6</td><td>6</td></tr>
+<tr><td>Final</td><td class="mono">[3,7,8,9]+[1,2,5,6]→[1,2,3,5,6,7,8,9]</td><td>14</td><td>5</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>22</b></td><td><b>15</b></td></tr>
+</table>
+<p>En la mezcla final: 1 se adelanta a los 4 de la izquierda (+4), 2 también (+4), luego pasa 3, después 5 se adelanta a 7, 8 y 9 (+3) y 6 también (+3): 14 inversiones con solo 5 comparaciones, porque al agotarse la derecha el resto se copia. τ = 1 − 44/28 = <b>−0,571</b>: la lista estaba bastante invertida.</p>
+
+<h3>Complejidad</h3>
+<p>T(n) = 2T(n/2) + Θ(n). Con el teorema maestro: a = 2, b = 2, n<sup>log₂2</sup> = n = f(n), caso 2 → <b>T(n) = Θ(n log n)</b> en el mejor, promedio y peor caso. Intuición: hay log₂ n niveles y en cada nivel cada elemento se mueve una vez. Memoria extra O(n) para las listas auxiliares. Es estable.</p>
+<h3>Código</h3>
+<pre>def mergesort(a):
+    if len(a) &lt;= 1:
+        return a, 0
+    m = len(a) // 2
+    izq, inv_i = mergesort(a[:m])
+    der, inv_d = mergesort(a[m:])
+    res, i, j, inv = [], 0, 0, inv_i + inv_d
+    while i &lt; len(izq) and j &lt; len(der):
+        if izq[i] &lt;= der[j]:
+            res.append(izq[i]); i += 1
+        else:
+            res.append(der[j]); j += 1
+            inv += len(izq) - i        # se adelanta a todos los que quedan
+    res += izq[i:] + der[j:]
+    return res, inv</pre>
+<div class="box"><b>En el mundo real.</b> PostgreSQL usa «external merge» cuando un ORDER BY no cabe en memoria; Python (desde 2002) y Java (para objetos) ordenan con Timsort, un híbrido basado en mezclas.</div>
+</section>
+
+<!-- ===================== HUFFMAN ===================== -->
+<section class="chap">
+<h2>3. Codificación de Huffman (algoritmo voraz)</h2>
+<p><b>Problema.</b> Representar un texto con la menor cantidad de bits usando un código binario por símbolo. ASCII gasta siempre 8 bits por carácter; Huffman da códigos cortos a los símbolos frecuentes y largos a los raros, como hacía el código Morse.</p>
+<p><b>Historia.</b> David Huffman lo publicó en 1952 siendo estudiante del MIT: su profesor, Robert Fano, ofreció a la clase elegir entre el examen final y resolver el problema del código óptimo.</p>
+<p><b>Regla del prefijo.</b> Ningún código puede ser el comienzo de otro. Así una tira de bits se puede leer sin separadores. Contraejemplo: con A = 0, B = 01, C = 1, la tira «01» podría ser B o AC.</p>
+
+<h3>Método para desarrollarlo a mano</h3>
+<ol>
+<li>Cuenta la frecuencia de cada símbolo (incluido el espacio).</li>
+<li>Pon cada símbolo como una hoja con su frecuencia, ordenadas de menor a mayor.</li>
+<li>Toma los <b>dos nodos de menor frecuencia</b> y únelos en un nodo nuevo cuya frecuencia es la suma (decisión voraz).</li>
+<li>Repite hasta que quede un solo árbol: con k símbolos siempre son k − 1 uniones.</li>
+<li>Asigna 0 a cada rama izquierda y 1 a cada derecha. El código de un símbolo es el camino desde la raíz hasta su hoja.</li>
+<li>Bits totales = Σ frecuencia × longitud del código. Compara con ASCII (8n) y con un código fijo (⌈log₂ k⌉·n).</li>
+</ol>
+
+<h3>Ejercicio de la exposición: «UNIVERSIDAD NACIONAL DE PIURA»</h3>
+<p>29 caracteres (con 3 espacios) y 14 símbolos distintos. Frecuencias: A 4, I 4, espacio 3, D 3, N 3, E 2, R 2, U 2, C 1, L 1, O 1, P 1, S 1, V 1.</p>
+<table>
+<tr><th>#</th><th>Une</th><th>Suma</th><th>#</th><th>Une</th><th>Suma</th></tr>
+<tr><td>1</td><td>C (1) + L (1)</td><td>2</td><td>8</td><td>N (3) + A (4)</td><td>7</td></tr>
+<tr><td>2</td><td>O (1) + P (1)</td><td>2</td><td>9</td><td>I (4) + [ER] (4)</td><td>8</td></tr>
+<tr><td>3</td><td>S (1) + V (1)</td><td>2</td><td>10</td><td>[UCL] (4) + [OPSV] (4)</td><td>8</td></tr>
+<tr><td>4</td><td>E (2) + R (2)</td><td>4</td><td>11</td><td>[esp. D] (6) + [NA] (7)</td><td>13</td></tr>
+<tr><td>5</td><td>U (2) + [CL] (2)</td><td>4</td><td>12</td><td>[IER] (8) + [UCLOPSV] (8)</td><td>16</td></tr>
+<tr><td>6</td><td>[OP] (2) + [SV] (2)</td><td>4</td><td>13</td><td>13 + 16 → raíz</td><td>29</td></tr>
+<tr><td>7</td><td>esp. (3) + D (3)</td><td>6</td><td></td><td></td><td></td></tr>
+</table>
+<table>
+<tr><th>Símbolo</th><th>Veces</th><th>Código</th><th>Bits</th><th>Símbolo</th><th>Veces</th><th>Código</th><th>Bits</th></tr>
+<tr><td>A</td><td>4</td><td class="mono">011</td><td>12</td><td>U</td><td>2</td><td class="mono">1100</td><td>8</td></tr>
+<tr><td>I</td><td>4</td><td class="mono">100</td><td>12</td><td>C</td><td>1</td><td class="mono">11010</td><td>5</td></tr>
+<tr><td>espacio</td><td>3</td><td class="mono">000</td><td>9</td><td>L</td><td>1</td><td class="mono">11011</td><td>5</td></tr>
+<tr><td>D</td><td>3</td><td class="mono">001</td><td>9</td><td>O</td><td>1</td><td class="mono">11100</td><td>5</td></tr>
+<tr><td>N</td><td>3</td><td class="mono">010</td><td>9</td><td>P</td><td>1</td><td class="mono">11101</td><td>5</td></tr>
+<tr><td>E</td><td>2</td><td class="mono">1010</td><td>8</td><td>S</td><td>1</td><td class="mono">11110</td><td>5</td></tr>
+<tr><td>R</td><td>2</td><td class="mono">1011</td><td>8</td><td>V</td><td>1</td><td class="mono">11111</td><td>5</td></tr>
+</table>
+<div class="key">ASCII: <b>232 bits</b> · código fijo de 4 bits: <b>116 bits</b> · Huffman: <b>105 bits</b> (55 % menos que ASCII).<br>Promedio: 105/29 = <b>3,621</b> bits por símbolo; entropía de Shannon: <b>3,607</b>. Huffman queda a 0,4 % del límite teórico.</div>
+<p><b>Codificar «PIURA»:</b> P 11101 · I 100 · U 1100 · R 1011 · A 011 → <span class="mono">1110110011001011011</span> (19 bits en vez de 40). <b>Decodificar:</b> se baja por el árbol bit a bit; 1→1→1→0→1 llega a la hoja P, se vuelve a la raíz y se continúa.</p>
+
+<h3>Ejercicio resuelto 2: «ABRACADABRA»</h3>
+<p>11 caracteres, 5 símbolos: A 5, B 2, R 2, C 1, D 1. Uniones: C+D = 2; B+R = 4; [CD]+[BR] = 6; A+[BCDR] = 11. Códigos: A 0, C 100, D 101, B 110, R 111. Total: 5·1 + 2·3 + 2·3 + 1·3 + 1·3 = <b>23 bits</b> (ASCII 88, fijo de 3 bits 33). Promedio 2,091 bits/símbolo frente a una entropía de 2,040.</p>
+
+<h3>Complejidad y optimalidad</h3>
+<p>Con un montículo (cola de prioridad), cada una de las k − 1 uniones cuesta O(log k): construir el árbol es <b>O(k log k)</b>; codificar el texto es O(n). <b>Por qué es óptimo</b> (argumento de intercambio): en algún código óptimo los dos símbolos menos frecuentes son hermanos en el nivel más profundo; si no lo fueran, intercambiarlos con los que ocupan ese lugar no aumenta el costo. Unirlos primero, por tanto, nunca es un error. Huffman es óptimo entre los códigos que asignan un número entero de bits a cada símbolo; la codificación aritmética puede acercarse más a la entropía.</p>
+<h3>Código</h3>
+<pre>import heapq
+from collections import Counter
+
+def huffman(texto):
+    heap = [[f, [s, ""]] for s, f in Counter(texto).items()]
+    heapq.heapify(heap)
+    while len(heap) &gt; 1:
+        a = heapq.heappop(heap)          # el menor
+        b = heapq.heappop(heap)          # el segundo menor
+        for par in a[1:]: par[1] = "0" + par[1]
+        for par in b[1:]: par[1] = "1" + par[1]
+        heapq.heappush(heap, [a[0] + b[0]] + a[1:] + b[1:])
+    return dict(heap[0][1:])</pre>
+<div class="box"><b>Dónde se usa.</b> Formato DEFLATE (ZIP, gzip, PNG), imágenes JPEG y compresión de cabeceras de HTTP/2 (HPACK).</div>
+</section>
+
+<!-- ===================== LEVENSHTEIN ===================== -->
+<section class="chap">
+<h2>4. Distancia de Levenshtein (programación dinámica)</h2>
+<p><b>Problema.</b> Calcular el número mínimo de operaciones de edición (insertar, eliminar o sustituir un carácter, cada una con costo 1) para convertir una cadena A en otra B. Definida por Vladimir Levenshtein (1965); el algoritmo de tabla lo publicaron Wagner y Fischer (1974).</p>
+<p><b>Subproblema.</b> D[i][j] = distancia entre los primeros i caracteres de A y los primeros j de B.</p>
+<div class="key">D[i][0] = i · D[0][j] = j<br>D[i][j] = mín( D[i−1][j] + 1 <b>(eliminar)</b>, D[i][j−1] + 1 <b>(insertar)</b>, D[i−1][j−1] + c <b>(sustituir)</b> ), con c = 0 si A[i] = B[j] y c = 1 si no.</div>
+
+<h3>Método para desarrollarlo a mano</h3>
+<ol>
+<li>Dibuja una tabla de (m+1)×(n+1): filas para A (con ε, la cadena vacía, arriba) y columnas para B.</li>
+<li>Llena la primera fila con 0, 1, 2, … y la primera columna igual.</li>
+<li>Llena fila por fila, de izquierda a derecha, aplicando la regla: mira arriba, izquierda y diagonal.</li>
+<li>La respuesta está en la esquina inferior derecha.</li>
+<li>Para saber <b>qué</b> cambiar, retrocede desde la esquina: diagonal sin sumar = letra igual; diagonal +1 = sustitución; arriba +1 = eliminación; izquierda +1 = inserción.</li>
+</ol>
+
+<h3>Calentamiento: CASA → CALLE</h3>
+<table class="grid"><tr><th></th><th>ε</th><th>C</th><th>A</th><th>L</th><th>L</th><th>E</th></tr>
+<tr><th>ε</th><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>C</th><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>A</th><td>2</td><td>1</td><td class="p">0</td><td class="p">1</td><td>2</td><td>3</td></tr>
+<tr><th>S</th><td>3</td><td>2</td><td>1</td><td>1</td><td class="p">2</td><td>3</td></tr>
+<tr><th>A</th><td>4</td><td>3</td><td>2</td><td>2</td><td>2</td><td class="p">3</td></tr></table>
+<p>Distancia 3: insertar L, sustituir S por L y A por E.</p>
+
+<h3>Ejercicio de la exposición: ALGORTIMO → ALGORITMO</h3>
+<table class="grid"><tr><th></th><th>ε</th><th>A</th><th>L</th><th>G</th><th>O</th><th>R</th><th>I</th><th>T</th><th>M</th><th>O</th></tr>
+<tr><th>ε</th><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><th>A</th><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th>L</th><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>G</th><td>3</td><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>O</th><td>4</td><td>3</td><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>R</th><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>T</th><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td class="p">1</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>I</th><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td class="p">2</td><td>2</td><td>3</td></tr>
+<tr><th>M</th><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>2</td><td class="p">2</td><td>3</td></tr>
+<tr><th>O</th><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>3</td><td>3</td><td class="p">2</td></tr></table>
+<p>Distancia <b>2</b>: dos sustituciones (T→I e I→T). El usuario en realidad <b>intercambió</b> dos letras vecinas.</p>
+<h4>Corrector: ordenar sugerencias</h4>
+<table><tr><th>Palabra del diccionario</th><th>Levenshtein</th><th>Damerau-Levenshtein</th></tr>
+<tr><td><b>ALGORITMO</b></td><td>2</td><td>1</td></tr><tr><td>ALGORITMICO</td><td>3</td><td>3</td></tr><tr><td>ALTRUISMO</td><td>4</td><td>4</td></tr><tr><td>LOGARITMO</td><td>5</td><td>4</td></tr><tr><td>RITMO</td><td>6</td><td>5</td></tr></table>
+<div class="box"><b>Variante de Damerau (1964).</b> Damerau observó que más del 80 % de los errores de escritura son un solo cambio, muchos de ellos dos letras vecinas intercambiadas. Su versión agrega una cuarta opción a la regla: si A[i] = B[j−1] y A[i−1] = B[j], D[i][j] puede valer D[i−2][j−2] + 1. Con ella, ALGORTIMO → ALGORITMO cuesta 1.</div>
+
+<h3>Ejercicio resuelto 2: PROGRAMA → PROBLEMA</h3>
+<table class="grid"><tr><th></th><th>ε</th><th>P</th><th>R</th><th>O</th><th>B</th><th>L</th><th>E</th><th>M</th><th>A</th></tr>
+<tr><th>ε</th><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th>P</th><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>R</th><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>O</th><td>3</td><td>2</td><td>1</td><td class="p">0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>G</th><td>4</td><td>3</td><td>2</td><td>1</td><td class="p">1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>R</th><td>5</td><td>4</td><td>3</td><td>2</td><td>2</td><td class="p">2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>A</th><td>6</td><td>5</td><td>4</td><td>3</td><td>3</td><td>3</td><td class="p">3</td><td>4</td><td>4</td></tr>
+<tr><th>M</th><td>7</td><td>6</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4</td><td class="p">3</td><td>4</td></tr>
+<tr><th>A</th><td>8</td><td>7</td><td>6</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td class="p">3</td></tr></table>
+<p>Distancia <b>3</b>: sustituir G→B, R→L y A→E (PRO·GRA·MA → PRO·BLE·MA).</p>
+
+<h3>Complejidad</h3>
+<p>Se calcula cada una de las (m+1)(n+1) casillas una sola vez en tiempo constante: <b>O(m·n)</b>. Como cada fila solo usa la anterior, la memoria se reduce a <b>O(min(m, n))</b> guardando dos filas (pero entonces no se puede reconstruir el camino). Sin la tabla, la recursión directa repetiría los mismos prefijos un número exponencial de veces: por eso es programación dinámica.</p>
+<pre>def levenshtein(a, b):
+    m, n = len(a), len(b)
+    D = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1): D[i][0] = i
+    for j in range(n + 1): D[0][j] = j
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            c = 0 if a[i-1] == b[j-1] else 1
+            D[i][j] = min(D[i-1][j] + 1, D[i][j-1] + 1, D[i-1][j-1] + c)
+    return D[m][n]</pre>
+<div class="box"><b>Dónde se usa.</b> Correctores ortográficos y el «¿quisiste decir…?» de los buscadores, la función <code>levenshtein()</code> de PostgreSQL (extensión fuzzystrmatch), las búsquedas «fuzzy» de Elasticsearch y, con costos distintos, el alineamiento de secuencias de ADN.</div>
+</section>
+
+<!-- ===================== BACKTRACKING ===================== -->
+<section class="chap">
+<h2>5. Backtracking (vuelta atrás)</h2>
+<p><b>Problema.</b> Encontrar una (o todas las) asignaciones de valores a variables que cumplan un conjunto de restricciones, cuando probar todas las combinaciones es inviable. Ejemplos: Sudoku, n reinas, horarios.</p>
+<p><b>Idea.</b> Construir la solución decisión por decisión, recorriendo en profundidad un <b>árbol de decisiones</b>:</p>
+<ol>
+<li><b>Elegir:</b> tomar la siguiente variable y asignarle un valor permitido.</li>
+<li><b>Explorar:</b> continuar recursivamente con la siguiente variable.</li>
+<li><b>Deshacer:</b> si alguna variable se queda sin valores posibles, volver a la decisión anterior y probar otro valor.</li>
+<li><b>Podar:</b> no generar valores que ya violan una restricción; así se descartan ramas enteras del árbol.</li>
+</ol>
+<pre>def backtrack(estado):
+    if es_solucion(estado):
+        return True
+    variable = elegir_variable(estado)          # p. ej. con MRV
+    for valor in valores_permitidos(estado, variable):   # poda
+        asignar(estado, variable, valor)        # elegir
+        if backtrack(estado):                   # explorar
+            return True
+        desasignar(estado, variable)            # deshacer
+    return False</pre>
+
+<h3>Ejercicio de la exposición: el Sudoku de Arto Inkala (2012)</h3>
+<table class="grid" style="width:auto">
+<tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td>3</td><td>6</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>7</td><td></td><td></td><td>9</td><td></td><td>2</td><td></td><td></td></tr>
+<tr><td></td><td>5</td><td></td><td></td><td></td><td>7</td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td>4</td><td>5</td><td>7</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>1</td><td></td><td></td><td></td><td>3</td><td></td></tr>
+<tr><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td><td>6</td><td>8</td></tr>
+<tr><td></td><td></td><td>8</td><td>5</td><td></td><td></td><td></td><td>1</td><td></td></tr>
+<tr><td></td><td>9</td><td></td><td></td><td></td><td></td><td>4</td><td></td><td></td></tr>
+</table>
+<p>21 números dados, 60 casillas vacías y una única solución. Probar a ciegas serían 9<sup>60</sup> ≈ 1,8 × 10<sup>57</sup> combinaciones.</p>
+<h4>Primeros pasos (orden de izquierda a derecha)</h4>
+<ol>
+<li>Valores permitidos al inicio: (1,2): 1, 2, 4, 6 · (1,3): 2, 4, 5, 6, 9 · (1,4): 2, 3, 4, 7 · (1,5): 1, 2, 3, 5, 7 · (1,6): 1, 2, 3, 4 · (1,7): 1, 3, 5, 6, 9.</li>
+<li>Llena la fila 1 con 1, 2, 3, 5, 4, 6, 7 y 9.</li>
+<li>En la fila 2 pone 4 en (2,1); la casilla (2,2) se queda sin opciones → quita el 4 y prueba 5.</li>
+<li>Avanza: 4 en (2,2), 1 en (2,5), 2 en (2,6), 8 en (2,7); más adelante vuelve a fallar y retrocede. Así miles de veces.</li>
+</ol>
+<h4>Mejora con la heurística MRV («mínimos valores restantes»)</h4>
+<table><tr><th>Estrategia para elegir la casilla</th><th>Valores colocados</th><th>Retrocesos</th></tr>
+<tr><td>Orden simple (izquierda a derecha)</td><td>49 558</td><td>49 498</td></tr>
+<tr><td>MRV (la casilla con menos opciones primero)</td><td>10 101</td><td>10 041</td></tr></table>
+<p>MRV aplica el principio de «fallar primero»: la casilla más restringida es la que tiene más probabilidad de chocar, así que la poda ocurre más arriba en el árbol. Resultado: casi <b>5 veces menos trabajo</b>. Para demostrar que la solución es única hay que recorrer el árbol completo (con el orden simple, unas 2,07 millones de colocaciones).</p>
+<table class="grid" style="width:auto">
+<tr><td>8</td><td>1</td><td>2</td><td>7</td><td>5</td><td>3</td><td>6</td><td>4</td><td>9</td></tr>
+<tr><td>9</td><td>4</td><td>3</td><td>6</td><td>8</td><td>2</td><td>1</td><td>7</td><td>5</td></tr>
+<tr><td>6</td><td>7</td><td>5</td><td>4</td><td>9</td><td>1</td><td>2</td><td>8</td><td>3</td></tr>
+<tr><td>1</td><td>5</td><td>4</td><td>2</td><td>3</td><td>7</td><td>8</td><td>9</td><td>6</td></tr>
+<tr><td>3</td><td>6</td><td>9</td><td>8</td><td>4</td><td>5</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>8</td><td>7</td><td>1</td><td>6</td><td>9</td><td>5</td><td>3</td><td>4</td></tr>
+<tr><td>5</td><td>2</td><td>1</td><td>9</td><td>7</td><td>4</td><td>3</td><td>6</td><td>8</td></tr>
+<tr><td>4</td><td>3</td><td>8</td><td>5</td><td>2</td><td>6</td><td>9</td><td>1</td><td>7</td></tr>
+<tr><td>7</td><td>9</td><td>6</td><td>3</td><td>1</td><td>8</td><td>4</td><td>5</td><td>2</td></tr>
+</table>
+<p class="small">Solución encontrada.</p>
+
+<h3>Ejercicio resuelto 2: las 4 reinas</h3>
+<p>Colocar 4 reinas en un tablero de 4×4 sin que se ataquen (ni en fila, columna o diagonal). Se coloca una reina por fila; la variable es la columna.</p>
+<ol>
+<li>Fila 1, columna 1. Fila 2: las columnas 1 y 2 están atacadas; prueba la 3. Fila 3: todas atacadas → retrocede. Fila 2, columna 4. Fila 3, columna 2. Fila 4: todas atacadas → retrocede… La columna 1 de la fila 1 no lleva a ninguna solución.</li>
+<li>Fila 1, columna 2 → fila 2, columna 4 → fila 3, columna 1 → fila 4, columna 3: <b>solución (2, 4, 1, 3)</b>.</li>
+<li>Recorriendo todo el árbol aparece la otra solución, su reflejo: <b>(3, 1, 4, 2)</b>.</li>
+</ol>
+<p>El recorrido completo coloca solo <b>16 reinas</b> gracias a la poda, frente a 4<sup>4</sup> = 256 tableros posibles. Para 8 reinas hay 92 soluciones y el backtracking coloca 2 056 reinas, frente a 8<sup>8</sup> ≈ 16,7 millones de tableros.</p>
+
+<h3>Complejidad</h3>
+<p>En el peor caso el árbol tiene b<sup>m</sup> nodos (b valores por variable, m variables): para el Sudoku, <b>O(9<sup>m</sup>)</b> con m casillas vacías; la memoria es O(m) por la pila de recursión. El Sudoku generalizado de n²×n² es <b>NP-completo</b> (Yato y Seta, 2003): no se conoce un algoritmo polinomial para todos los casos, aunque comprobar una solución es rápido. La poda y las heurísticas no cambian el peor caso, pero en la práctica reducen enormemente el árbol. Knuth (2000) propuso «Dancing Links», una estructura que acelera este tipo de búsqueda.</p>
+<div class="box"><b>Dónde se usa.</b> Horarios de clases y turnos sin cruces, problemas de satisfacción de restricciones en inteligencia artificial y solucionadores SAT que verifican hardware y software.</div>
+</section>
+
+<!-- ===================== COMPARACIÓN ===================== -->
+<section class="chap">
+<h2>6. Comparación de las cuatro estrategias</h2>
+<table>
+<tr><th></th><th>Mergesort</th><th>Huffman</th><th>Levenshtein</th><th>Backtracking</th></tr>
+<tr><td>Estrategia</td><td>Divide y vencerás</td><td>Voraz</td><td>Programación dinámica</td><td>Vuelta atrás</td></tr>
+<tr><td>Subproblemas</td><td>Independientes</td><td>Una decisión por paso</td><td>Se repiten (tabla)</td><td>Árbol de decisiones</td></tr>
+<tr><td>Costo</td><td>Θ(n log n)</td><td>O(k log k)</td><td>O(m·n)</td><td>O(9<sup>m</sup>) peor caso</td></tr>
+<tr><td>Memoria</td><td>O(n)</td><td>O(k)</td><td>O(m·n) u O(n)</td><td>O(m)</td></tr>
+<tr><td>Resultado del ejercicio</td><td>63 inversiones, 49 comparaciones</td><td>232 → 105 bits</td><td>Distancia 2 (1 con Damerau)</td><td>49 558 → 10 101 intentos</td></tr>
+<tr><td>¿Siempre da el óptimo?</td><td>Sí (ordena)</td><td>Sí, entre códigos de prefijo</td><td>Sí (exacto)</td><td>Sí, si explora todo</td></tr>
+</table>
+<h3>¿Cómo reconocer qué estrategia usar?</h3>
+<ul>
+<li>Si el problema se parte en mitades que no comparten información → <b>divide y vencerás</b>.</li>
+<li>Si existe una elección local que se puede demostrar segura (argumento de intercambio) → <b>voraz</b>.</li>
+<li>Si al dividir aparecen los mismos subproblemas una y otra vez → <b>programación dinámica</b>.</li>
+<li>Si hay que buscar combinaciones que cumplan restricciones y no hay atajo conocido → <b>backtracking</b> con poda y heurísticas.</li>
+</ul>
+
+<h2 style="margin-top:20pt">7. Ejercicios propuestos</h2>
+<ol>
+<li>Ordena [5, 4, 3, 2, 1] con Mergesort. ¿Cuántas inversiones y comparaciones hay? ¿Cuánto vale τ?</li>
+<li>Ordena [2, 4, 1, 3, 5] y calcula sus inversiones y τ.</li>
+<li>Construye el código de Huffman de «MISSISSIPPI». ¿Cuántos bits ocupa? Compáralo con ASCII y con un código fijo.</li>
+<li>Construye el código de Huffman de «PERU PERU» (con el espacio).</li>
+<li>Calcula la tabla de Levenshtein de SABADO → SALADO.</li>
+<li>Calcula la distancia de PIURA → LIMA e indica las operaciones.</li>
+<li>¿Cuántas soluciones tiene el problema de las 6 reinas? ¿Y el de las 5?</li>
+<li>Explica por qué Mergesort no es programación dinámica aunque también divide el problema.</li>
+<li>Demuestra con un ejemplo que elegir siempre la casilla con menos opciones (MRV) no cambia la solución encontrada, solo el trabajo.</li>
+</ol>
+
+<h2 style="margin-top:20pt">8. Respuestas</h2>
+<ol>
+<li>10 inversiones (el máximo, C(5,2)), 7 comparaciones; τ = −1.</li>
+<li>3 inversiones ((2,1), (4,1), (4,3)); τ = 1 − 6/10 = 0,4.</li>
+<li>S 4, I 4, P 2, M 1. Uniones: M+P = 3, [MP]+I = 7, S+[IMP] = 11. Códigos: S 0, I 11, M 100, P 101. Total <b>21 bits</b> (ASCII 88, fijo de 2 bits 22).</li>
+<li>P 2, E 2, R 2, U 2, espacio 1. Uniones: espacio+E = 3, P+R = 4, U+[␣E] = 5, [PR]+[U␣E] = 9. Códigos: P 00, R 01, U 10, espacio 110, E 111. Total <b>21 bits</b> (ASCII 72).</li>
+<li>Distancia 1: sustituir B por L.</li>
+<li>Distancia 3: sustituir P→L, eliminar U, sustituir R→M.</li>
+<li>6 reinas: 4 soluciones; 5 reinas: 10 soluciones.</li>
+<li>En Mergesort las mitades son independientes: ningún subproblema se repite, así que no hay nada que guardar en una tabla.</li>
+<li>Si el Sudoku tiene solución única, cualquier orden de exploración llega a la misma; MRV solo cambia el orden en que se recorre el árbol (en el Sudoku de Inkala: 10 101 frente a 49 558 colocaciones).</li>
+</ol>
+
+<section class="refs">
+<h2 style="margin-top:20pt">9. Referencias</h2>
+<p>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <i>Introduction to algorithms</i> (4.ª ed.). MIT Press.</p>
+<p>Damerau, F. J. (1964). A technique for computer detection and correction of spelling errors. <i>Communications of the ACM, 7</i>(3), 171–176. https://doi.org/10.1145/363958.363994</p>
+<p>Huffman, D. A. (1952). A method for the construction of minimum-redundancy codes. <i>Proceedings of the IRE, 40</i>(9), 1098–1101. https://doi.org/10.1109/JRPROC.1952.273898</p>
+<p>Kendall, M. G. (1938). A new measure of rank correlation. <i>Biometrika, 30</i>(1–2), 81–93. https://doi.org/10.1093/biomet/30.1-2.81</p>
+<p>Knuth, D. E. (1998). <i>The art of computer programming: Vol. 3. Sorting and searching</i> (2.ª ed.). Addison-Wesley.</p>
+<p>Knuth, D. E. (2000). <i>Dancing links</i>. arXiv. https://arxiv.org/abs/cs/0011047</p>
+<p>Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. <i>Soviet Physics Doklady, 10</i>(8), 707–710.</p>
+<p>Russell, S., &amp; Norvig, P. (2021). <i>Artificial intelligence: A modern approach</i> (4.ª ed.). Pearson.</p>
+<p>Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell System Technical Journal, 27</i>(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</p>
+<p>Wagner, R. A., &amp; Fischer, M. J. (1974). The string-to-string correction problem. <i>Journal of the ACM, 21</i>(1), 168–173. https://doi.org/10.1145/321796.321811</p>
+<p>Yato, T., &amp; Seta, T. (2003). Complexity and completeness of finding another solution and its application to puzzles. <i>IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences, E86-A</i>(5), 1052–1060.</p>
+</section>
+</section>
+</body></html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro algoritmos · Mergesort, Huffman, Levenshtein y Backtracking</title>
+<meta name="description" content="Simuladores paso a paso de Mergesort, Huffman, Levenshtein y Backtracking. Análisis de Algoritmos, UNP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio"><span class="logo">4</span><span>Cuatro algoritmos</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#mergesort" data-t="mergesort">Mergesort</a>
+      <a href="#huffman" data-t="huffman">Huffman</a>
+      <a href="#levenshtein" data-t="levenshtein">Levenshtein</a>
+      <a href="#backtracking" data-t="backtracking">Backtracking</a>
+      <a href="#recursos" data-t="recursos">Recursos</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Análisis de Algoritmos · Universidad Nacional de Piura</p>
+        <h1>Cuatro algoritmos, cuatro formas de pensar</h1>
+        <p class="lead">Simuladores paso a paso de los ejercicios de la exposición. Puedes avanzar clic por clic, reproducirlos solos o escribir tus propios datos.</p>
+        <p class="by">Jeremy Suárez · Semestre 2026-II</p>
+      </div>
+      <div class="cards4">
+        <a class="c4" href="#mergesort"><b>Mergesort</b><span>Divide y vencerás</span><em>63 inversiones con 49 comparaciones</em></a>
+        <a class="c4" href="#huffman"><b>Huffman</b><span>Voraz</span><em>232 → 105 bits</em></a>
+        <a class="c4" href="#levenshtein"><b>Levenshtein</b><span>Programación dinámica</span><em>ALGORTIMO → ALGORITMO: 2</em></a>
+        <a class="c4" href="#backtracking"><b>Backtracking</b><span>Vuelta atrás</span><em>49 558 → 10 101 intentos</em></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap band">
+    <table class="cmp">
+      <thead><tr><th>Algoritmo</th><th>Estrategia</th><th>Ejercicio</th><th>Costo</th><th>Uso real</th></tr></thead>
+      <tbody>
+        <tr><td>Mergesort</td><td>Divide y vencerás</td><td>Ordenar 16 notas y contar inversiones</td><td class="m">Θ(n log n)</td><td>PostgreSQL (external merge), Timsort</td></tr>
+        <tr><td>Huffman</td><td>Voraz</td><td>Comprimir «UNIVERSIDAD NACIONAL DE PIURA»</td><td class="m">O(k log k)</td><td>ZIP, PNG, JPEG, HTTP/2</td></tr>
+        <tr><td>Levenshtein</td><td>Programación dinámica</td><td>Corregir «ALGORTIMO»</td><td class="m">O(m·n)</td><td>Correctores, búsquedas fuzzy, ADN</td></tr>
+        <tr><td>Backtracking</td><td>Vuelta atrás</td><td>Sudoku de Arto Inkala (2012)</td><td class="m">O(9ᵐ)</td><td>Horarios, solucionadores SAT</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ MERGESORT ============ -->
+<section class="view" id="v-mergesort" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">01 · Divide y vencerás</p>
+    <h2>Mergesort: ordenar y contar inversiones</h2>
+    <p class="lead">Se divide la lista en mitades hasta tener elementos sueltos y luego se mezclan comparando solo el primero de cada lado. Cuando gana uno de la derecha, se adelanta a todos los que quedan a la izquierda: esas son <b>inversiones</b> contadas de un solo golpe.</p>
+    <div class="panel">
+      <div class="ctrl">
+        <label>Lista <input id="ms-in" value="12, 5, 17, 9, 3, 15, 8, 1, 14, 6, 11, 2, 16, 10, 4, 13"></label>
+        <button class="b2" id="ms-load">Usar esta lista</button>
+        <button class="b2" id="ms-rand">Aleatoria</button>
+      </div>
+      <div class="player" data-p="ms"></div>
+      <div class="ms-stage">
+        <div id="ms-arr" class="row-boxes"></div>
+        <div class="ms-merge">
+          <div><small>Izquierda</small><div id="ms-L" class="row-boxes sm"></div></div>
+          <div><small>Derecha</small><div id="ms-R" class="row-boxes sm"></div></div>
+          <div><small>Resultado de la mezcla</small><div id="ms-O" class="row-boxes sm"></div></div>
+        </div>
+      </div>
+      <p class="msg" id="ms-msg"></p>
+      <div class="kpis">
+        <div class="kpi"><b id="ms-cmp">0</b><span>comparaciones</span></div>
+        <div class="kpi"><b id="ms-inv">0</b><span>inversiones</span></div>
+        <div class="kpi"><b id="ms-pairs">0</b><span>pares (fuerza bruta n²)</span></div>
+        <div class="kpi gold"><b id="ms-tau">—</b><span>coeficiente de Kendall τ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUFFMAN ============ -->
+<section class="view" id="v-huffman" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">02 · Algoritmo voraz</p>
+    <h2>Huffman: comprimir con códigos de largo variable</h2>
+    <p class="lead">Se cuentan las frecuencias y, en cada paso, se unen los <b>dos nodos menos frecuentes</b>. El árbol final da los códigos: izquierda = 0, derecha = 1. Ningún código es el comienzo de otro (regla del prefijo).</p>
+    <div class="panel">
+      <div class="ctrl">
+        <label>Texto <input id="hf-in" value="UNIVERSIDAD NACIONAL DE PIURA"></label>
+        <button class="b2" id="hf-load">Comprimir este texto</button>
+      </div>
+      <div class="player" data-p="hf"></div>
+      <div class="hf-stage"><svg id="hf-svg"></svg></div>
+      <p class="msg" id="hf-msg"></p>
+      <div class="kpis">
+        <div class="kpi gray"><b id="hf-ascii">0</b><span>bits en ASCII</span></div>
+        <div class="kpi navy2"><b id="hf-fixed">0</b><span>bits con código fijo</span></div>
+        <div class="kpi"><b id="hf-bits">—</b><span>bits con Huffman</span></div>
+        <div class="kpi gold"><b id="hf-ent">0</b><span>entropía (límite de Shannon)</span></div>
+      </div>
+      <div class="two">
+        <div><h3>Tabla de códigos</h3><div class="scroll"><table class="tbl" id="hf-tab"></table></div></div>
+        <div>
+          <h3>Codificar y decodificar</h3>
+          <label class="full">Palabra (con letras del texto) <input id="hf-word" value="PIURA"></label>
+          <div id="hf-enc" class="bits"></div>
+          <p class="note" id="hf-dec"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVENSHTEIN ============ -->
+<section class="view" id="v-levenshtein" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">03 · Programación dinámica</p>
+    <h2>Levenshtein: ¿cuántos cambios separan dos palabras?</h2>
+    <p class="lead">Cada casilla D[i][j] guarda cuántas inserciones, eliminaciones o sustituciones hacen falta para convertir los primeros <i>i</i> caracteres en los primeros <i>j</i>. Se llena de una vez y luego se lee el camino de vuelta.</p>
+    <div class="panel">
+      <div class="ctrl">
+        <label>Escribió <input id="lv-a" value="ALGORTIMO"></label>
+        <label>Correcta <input id="lv-b" value="ALGORITMO"></label>
+        <button class="b2" id="lv-load">Calcular</button>
+      </div>
+      <div class="player" data-p="lv"></div>
+      <div class="two lv-two">
+        <div class="scroll"><table class="grid" id="lv-grid"></table></div>
+        <div>
+          <div class="formula" id="lv-f">D[i][j] = mín( arriba + 1 , izquierda + 1 , diagonal + c )</div>
+          <p class="msg" id="lv-msg"></p>
+          <div id="lv-align" class="align"></div>
+          <div class="kpis k2">
+            <div class="kpi"><b id="lv-d">—</b><span>Levenshtein</span></div>
+            <div class="kpi gold"><b id="lv-dd">—</b><span>Damerau (intercambio = 1)</span></div>
+          </div>
+        </div>
+      </div>
+      <h3>Corrector: ordenar sugerencias</h3>
+      <div class="ctrl">
+        <label class="grow">Diccionario <input id="lv-dic" value="ALGORITMO, ALGORITMICO, ALTRUISMO, LOGARITMO, RITMO"></label>
+      </div>
+      <table class="tbl" id="lv-rank"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKTRACKING ============ -->
+<section class="view" id="v-backtracking" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">04 · Vuelta atrás</p>
+    <h2>Backtracking: el Sudoku de Arto Inkala</h2>
+    <p class="lead">Elegir un valor permitido, explorar la siguiente casilla y, si alguna se queda sin opciones, <b>deshacer</b>. La heurística <b>MRV</b> elige primero la casilla con menos opciones para fallar antes y podar más.</p>
+    <div class="panel">
+      <div class="ctrl">
+        <label>Sudoku
+          <select id="sb-preset">
+            <option value="800000000003600000070090200050007000000045700000100030001000068008500010090000400">Arto Inkala (2012) · 21 dados</option>
+            <option value="530070000600195000098000060800060003400803001700020006060000280000419005000080079">Clásico fácil · 30 dados</option>
+            <option value="000000000000000000000000000000000000000000000000000000000000000000000000000000000">Vacío (escribe el tuyo)</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="sb-mrv" checked> Usar MRV</label>
+        <button class="b2" id="sb-reset">Reiniciar</button>
+      </div>
+      <div class="sb-wrap">
+        <div id="sb-grid" class="sudoku" aria-label="Tablero de Sudoku"></div>
+        <div class="sb-side">
+          <div class="pl">
+            <button class="b1" id="sb-step">Un paso</button>
+            <button class="b1" id="sb-play">▶ Reproducir</button>
+            <button class="b1" id="sb-end">Resolver ya</button>
+          </div>
+          <label class="full">Velocidad <input type="range" id="sb-speed" min="0" max="6" value="2"></label>
+          <p class="msg" id="sb-msg">Haz clic en «Un paso» para ver cómo arranca.</p>
+          <div class="kpis k2">
+            <div class="kpi"><b id="sb-put">0</b><span>valores colocados</span></div>
+            <div class="kpi gold"><b id="sb-back">0</b><span>retrocesos</span></div>
+          </div>
+          <div class="bars" id="sb-bars"></div>
+          <p class="note">En el tablero «Vacío» puedes escribir números antes de reproducir. Azul = dado · dorado = puesto por el algoritmo · rojo = casilla sin opciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECURSOS ============ -->
+<section class="view" id="v-recursos" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">Material completo</p>
+    <h2>Código, guía y exposición</h2>
+    <div class="res">
+      <a class="r" href="https://github.com/suarezzzz7/An-lisis-de-algoritmos-/tree/main/codigo"><b>Código en Python</b><span>Los 4 algoritmos con pruebas automáticas (python -m unittest)</span></a>
+      <a class="r" href="https://github.com/suarezzzz7/An-lisis-de-algoritmos-/blob/main/guia/Guia_de_estudio_Cuatro_Algoritmos.pdf"><b>Guía de estudio (PDF)</b><span>Teoría, desarrollo paso a paso, ejercicios resueltos y propuestos</span></a>
+      <a class="r" href="https://github.com/suarezzzz7/An-lisis-de-algoritmos-/tree/main/exposicion"><b>Diapositivas y guion</b><span>PowerPoint de 35 diapositivas y guion de la exposición</span></a>
+      <a class="r" href="https://github.com/suarezzzz7/An-lisis-de-algoritmos-"><b>Repositorio</b><span>github.com/suarezzzz7/An-lisis-de-algoritmos-</span></a>
+    </div>
+    <h3>Referencias principales</h3>
+    <ul class="refs">
+      <li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <i>Introduction to algorithms</i> (4.ª ed.). MIT Press.</li>
+      <li>Huffman, D. A. (1952). A method for the construction of minimum-redundancy codes. <i>Proceedings of the IRE, 40</i>(9), 1098–1101.</li>
+      <li>Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. <i>Soviet Physics Doklady, 10</i>(8), 707–710.</li>
+      <li>Damerau, F. J. (1964). A technique for computer detection and correction of spelling errors. <i>Communications of the ACM, 7</i>(3), 171–176.</li>
+      <li>Kendall, M. G. (1938). A new measure of rank correlation. <i>Biometrika, 30</i>(1–2), 81–93.</li>
+      <li>Yato, T., &amp; Seta, T. (2003). Complexity and completeness of finding another solution and its application to puzzles. <i>IEICE Transactions on Fundamentals, E86-A</i>(5), 1052–1060.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Análisis de Algoritmos · Universidad Nacional de Piura · Jeremy Suárez · 2026</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
