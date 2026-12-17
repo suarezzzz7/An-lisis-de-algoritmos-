@@ -20,7 +20,7 @@ Autor: Jeremy Suárez · Semestre 2026-II
 | Video de la exposición | https://youtu.be/fvtrbhT5C5c |
 | Página interactiva | https://suarezzzz7.github.io/An-lisis-de-algoritmos-/ |
 | Código en Python con pruebas | [`codigo/`](codigo) |
-| Guía de estudio (PDF, 14 páginas) | [`guia/Guia_de_estudio_Cuatro_Algoritmos.pdf`](guia/Guia_de_estudio_Cuatro_Algoritmos.pdf) |
+| Guía de estudio (PDF, 14 páginas) | **[Abrir](https://suarezzzz7.github.io/An-lisis-de-algoritmos-/Guia_de_estudio_Cuatro_Algoritmos.pdf)** · [`guia/Guia_de_estudio_Cuatro_Algoritmos.pdf`](guia/Guia_de_estudio_Cuatro_Algoritmos.pdf) |
 | Diapositivas (35) | **[Ver en línea](https://suarezzzz7.github.io/An-lisis-de-algoritmos-/diapositivas.html)** · [PDF](exposicion/Exposicion_Cuatro_Algoritmos.pdf) · [PowerPoint](exposicion/Exposicion_Cuatro_Algoritmos.pptx) |
 
 ## Los cuatro algoritmos
