@@ -19,6 +19,7 @@
       <a href="#huffman" data-t="huffman">Huffman</a>
       <a href="#levenshtein" data-t="levenshtein">Levenshtein</a>
       <a href="#backtracking" data-t="backtracking">Backtracking</a>
+      <a href="#quiz" data-t="quiz">Autoevaluación</a>
       <a href="#recursos" data-t="recursos">Recursos</a>
     </nav>
   </div>
@@ -31,7 +32,8 @@
       <div>
         <p class="eyebrow">Análisis de Algoritmos · Universidad Nacional de Piura</p>
         <h1>Cuatro algoritmos, cuatro formas de pensar</h1>
-        <p class="lead">Simuladores paso a paso de los ejercicios de la exposición. Puedes avanzar clic por clic, reproducirlos solos o escribir tus propios datos.</p>
+        <p class="lead">Simuladores paso a paso de los ejercicios de la exposición, con el pseudocódigo resaltado línea por línea, laboratorios de complejidad y una autoevaluación. Puedes escribir tus propios datos.</p>
+        <p class="by">Atajos: ← y → para avanzar o retroceder, barra espaciadora para reproducir.</p>
         <p class="by">Jeremy Suárez · Semestre 2026-II</p>
         <a class="video" href="https://youtu.be/fvtrbhT5C5c" target="_blank" rel="noopener">▶ Ver el video de la exposición</a>
       </div>
@@ -77,13 +79,19 @@
           <div><small>Resultado de la mezcla</small><div id="ms-O" class="row-boxes sm"></div></div>
         </div>
       </div>
-      <p class="msg" id="ms-msg"></p>
+      <div class="two codecol"><p class="msg" id="ms-msg" aria-live="polite"></p><pre class="pseudo" id="ms-code" aria-label="Pseudocódigo"></pre></div>
       <div class="kpis">
         <div class="kpi"><b id="ms-cmp">0</b><span>comparaciones</span></div>
         <div class="kpi"><b id="ms-inv">0</b><span>inversiones</span></div>
         <div class="kpi"><b id="ms-pairs">0</b><span>pares (fuerza bruta n²)</span></div>
         <div class="kpi gold"><b id="ms-tau">—</b><span>coeficiente de Kendall τ</span></div>
       </div>
+    </div>
+    <div class="facts"><div class="fact"><b>Costo</b><span>Θ(n log n) en el mejor, promedio y peor caso: log₂ n niveles × n movimientos por nivel.</span></div><div class="fact"><b>Memoria</b><span>O(n) extra para las listas auxiliares de la mezcla. Es estable: no altera el orden de los iguales.</span></div><div class="fact"><b>Por qué funciona</b><span>Dos listas ordenadas se mezclan en tiempo lineal mirando solo sus primeros elementos.</span></div><div class="fact"><b>Dónde se usa</b><span>PostgreSQL («external merge»), Timsort de Python y Java, ordenamiento de archivos enormes.</span></div></div>
+    <div class="lab">
+      <div class="lab-h"><div><h3>Laboratorio de complejidad</h3><p class="note">Mide las comparaciones reales de Mergesort sobre listas aleatorias y compáralas con n·log₂ n y con el método de la burbuja (n²/2). Escala logarítmica.</p></div><button class="b1" id="ms-lab-run">Medir</button></div>
+      <div class="fig"><svg id="ms-lab" role="img" aria-label="Laboratorio de complejidad"></svg></div>
+      <div class="scroll"><table class="tbl" id="ms-lab-tab"></table></div>
     </div>
   </div>
 </section>
@@ -101,7 +109,7 @@
       </div>
       <div class="player" data-p="hf"></div>
       <div class="hf-stage"><svg id="hf-svg"></svg></div>
-      <p class="msg" id="hf-msg"></p>
+      <div class="two codecol"><p class="msg" id="hf-msg" aria-live="polite"></p><pre class="pseudo" id="hf-code" aria-label="Pseudocódigo"></pre></div>
       <div class="kpis">
         <div class="kpi gray"><b id="hf-ascii">0</b><span>bits en ASCII</span></div>
         <div class="kpi navy2"><b id="hf-fixed">0</b><span>bits con código fijo</span></div>
@@ -117,6 +125,12 @@
           <p class="note" id="hf-dec"></p>
         </div>
       </div>
+    </div>
+    <div class="facts"><div class="fact"><b>Costo</b><span>O(k log k) para construir el árbol con un montículo (k símbolos) y O(n) para codificar.</span></div><div class="fact"><b>Óptimo</b><span>Entre los códigos de prefijo, ninguno usa menos bits: argumento de intercambio con los dos símbolos más raros.</span></div><div class="fact"><b>Límite</b><span>Nunca baja de la entropía de Shannon H = −Σ p·log₂ p, y queda a menos de 1 bit por símbolo de ella.</span></div><div class="fact"><b>Dónde se usa</b><span>DEFLATE (ZIP, gzip, PNG), JPEG y la compresión de cabeceras de HTTP/2.</span></div></div>
+    <div class="lab">
+      <div class="lab-h"><div><h3>Laboratorio: ¿cuánto comprime según el texto?</h3><p class="note">Textos aleatorios de 400 caracteres con 16 símbolos. A la izquierda todos los símbolos son igual de frecuentes; a la derecha unos pocos dominan. Huffman siempre queda pegado a la entropía.</p></div><button class="b1" id="hf-lab-run">Medir</button></div>
+      <div class="fig"><svg id="hf-lab" role="img" aria-label="Laboratorio: ¿cuánto comprime según el texto?"></svg></div>
+      <div class="scroll"><table class="tbl" id="hf-lab-tab"></table></div>
     </div>
   </div>
 </section>
@@ -138,7 +152,8 @@
         <div class="scroll"><table class="grid" id="lv-grid"></table></div>
         <div>
           <div class="formula" id="lv-f">D[i][j] = mín( arriba + 1 , izquierda + 1 , diagonal + c )</div>
-          <p class="msg" id="lv-msg"></p>
+          <p class="msg" id="lv-msg" aria-live="polite"></p>
+          <pre class="pseudo" id="lv-code" aria-label="Pseudocódigo"></pre>
           <div id="lv-align" class="align"></div>
           <div class="kpis k2">
             <div class="kpi"><b id="lv-d">—</b><span>Levenshtein</span></div>
@@ -151,6 +166,12 @@
         <label class="grow">Diccionario <input id="lv-dic" value="ALGORITMO, ALGORITMICO, ALTRUISMO, LOGARITMO, RITMO"></label>
       </div>
       <table class="tbl" id="lv-rank"></table>
+    </div>
+    <div class="facts"><div class="fact"><b>Costo</b><span>O(m·n): cada casilla se calcula una sola vez con tres vecinas ya calculadas.</span></div><div class="fact"><b>Memoria</b><span>O(m·n) con la tabla completa; O(min(m, n)) si se guardan solo dos filas (sin reconstruir el camino).</span></div><div class="fact"><b>Por qué es PD</b><span>Los mismos prefijos se repiten muchas veces en la recursión: la tabla los resuelve una vez.</span></div><div class="fact"><b>Dónde se usa</b><span>Correctores, «¿quisiste decir…?», levenshtein() de PostgreSQL, búsquedas fuzzy, alineamiento de ADN.</span></div></div>
+    <div class="lab">
+      <div class="lab-h"><div><h3>Laboratorio: programación dinámica frente a recursión</h3><p class="note">Para dos palabras aleatorias de largo n, cuenta las casillas que calcula la tabla frente a las llamadas de la recursión sin memoria. Escala logarítmica.</p></div><button class="b1" id="lv-lab-run">Medir</button></div>
+      <div class="fig"><svg id="lv-lab" role="img" aria-label="Laboratorio: programación dinámica frente a recursión"></svg></div>
+      <div class="scroll"><table class="tbl" id="lv-lab-tab"></table></div>
     </div>
   </div>
 </section>
@@ -182,7 +203,8 @@
             <button class="b1" id="sb-end">Resolver ya</button>
           </div>
           <label class="full">Velocidad <input type="range" id="sb-speed" min="0" max="6" value="2"></label>
-          <p class="msg" id="sb-msg">Haz clic en «Un paso» para ver cómo arranca.</p>
+          <p class="msg" id="sb-msg" aria-live="polite">Haz clic en «Un paso» para ver cómo arranca.</p>
+          <pre class="pseudo" id="sb-code" aria-label="Pseudocódigo"></pre>
           <div class="kpis k2">
             <div class="kpi"><b id="sb-put">0</b><span>valores colocados</span></div>
             <div class="kpi gold"><b id="sb-back">0</b><span>retrocesos</span></div>
@@ -192,6 +214,23 @@
         </div>
       </div>
     </div>
+    <div class="facts"><div class="fact"><b>Peor caso</b><span>O(9ᵐ) con m casillas vacías; el Sudoku generalizado es NP-completo (Yato y Seta, 2003).</span></div><div class="fact"><b>Poda</b><span>Solo se prueban valores que no chocan en fila, columna ni bloque: se descartan ramas enteras.</span></div><div class="fact"><b>Heurística MRV</b><span>Elegir la casilla con menos opciones hace que los errores aparezcan antes, más arriba en el árbol.</span></div><div class="fact"><b>Dónde se usa</b><span>Horarios y turnos, problemas de satisfacción de restricciones, solucionadores SAT.</span></div></div>
+    <div class="lab">
+      <div class="lab-h"><div><h3>Laboratorio: n reinas</h3><p class="note">El mismo backtracking resuelve el problema de colocar n reinas sin que se ataquen. Cuenta las reinas colocadas al buscar todas las soluciones frente a los nⁿ tableros de la fuerza bruta.</p></div><button class="b1" id="sb-lab-run">Medir</button></div>
+      <div class="fig"><svg id="sb-lab" role="img" aria-label="Laboratorio: n reinas"></svg></div>
+      <div class="scroll"><table class="tbl" id="sb-lab-tab"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTOEVALUACIÓN ============ -->
+<section class="view" id="v-quiz" hidden>
+  <div class="wrap band">
+    <p class="eyebrow">Autoevaluación</p>
+    <h2>¿Cuánto aprendiste?</h2>
+    <p class="lead">Diez preguntas sobre los cuatro algoritmos. Cada respuesta muestra la explicación al momento.</p>
+    <div id="quiz" class="quiz"></div>
+    <div class="quiz-end"><div class="kpi"><b id="quiz-score">0 / 10</b><span>respuestas correctas</span></div><button class="b2" id="quiz-reset">Volver a empezar</button></div>
   </div>
 </section>
 

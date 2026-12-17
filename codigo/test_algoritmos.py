@@ -6,6 +6,7 @@ import unittest
 import huffman
 import levenshtein as lv
 import mergesort as ms
+import benchmark
 import sudoku_backtracking as sb
 
 
@@ -83,6 +84,14 @@ class TestSudoku(unittest.TestCase):
         for f in range(9):
             self.assertEqual(sorted(g1[f * 9:f * 9 + 9]), list(range(1, 10)))
             self.assertEqual(sorted(g1[f::9]), list(range(1, 10)))
+
+
+class TestReinas(unittest.TestCase):
+    def test_soluciones_conocidas(self):
+        esperadas = {4: 2, 5: 10, 6: 4, 7: 40, 8: 92}
+        for n, sol in esperadas.items():
+            self.assertEqual(benchmark.reinas(n)[0], sol)
+        self.assertEqual(benchmark.reinas(4)[1], 16)
 
 
 if __name__ == "__main__":

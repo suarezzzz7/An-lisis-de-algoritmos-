@@ -123,3 +123,39 @@ button{font:700 15px Lato,sans-serif;border-radius:10px;cursor:pointer;min-heigh
   .tabs{justify-content:flex-start;flex-basis:100%;padding-bottom:8px}
   .top-in{gap:6px;padding-top:8px}
 }
+/* pseudocódigo sincronizado */
+.codecol{align-items:stretch;margin:14px 0}
+.codecol .msg{margin:0}
+.pseudo{margin:0;background:var(--navy);color:#C9D3E0;border-radius:10px;padding:10px 0;font:13px/1.55 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+.pseudo .ln{display:block;padding:1px 14px;border-left:4px solid transparent;transition:background .2s,color .2s}
+.pseudo .ln.on{background:#1E4A7A;color:#fff;border-left-color:var(--goldl)}
+.pseudo .ln i{font-style:normal;color:#8C9BB0}
+#lv-code,#sb-code{margin-top:12px}
+/* fichas teóricas */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.fact{background:#fff;border-radius:12px;padding:14px 16px;border-top:4px solid var(--goldl)}
+.fact b{display:block;color:var(--navy);margin-bottom:4px}
+.fact span{font-size:14px;color:var(--ink)}
+/* laboratorios */
+.lab{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px);margin-top:18px}
+.lab-h{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.lab-h h3{margin:0 0 4px}.lab-h .note{max-width:70ch;margin:0}
+.fig{position:relative;min-height:340px;margin-top:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:12px}
+.lab .tbl td,.lab .tbl th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab .tbl td:first-child,.lab .tbl th:first-child{text-align:left}
+/* autoevaluación */
+.quiz{display:grid;gap:14px;margin-top:18px}
+.q{background:var(--bg2);border-radius:14px;padding:16px 18px}
+.q h4{margin:0 0 10px;color:var(--navy);font-size:17px}
+.q .ops{display:grid;gap:8px}
+.q button{text-align:left;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:400;padding:10px 14px;min-height:44px}
+.q button:hover{border-color:var(--navy2)}
+.q button.ok{background:#E3F2E8;border-color:#2E7D4F;color:#1D5634;font-weight:700}
+.q button.bad{background:#F8D7D9;border-color:var(--red);color:#7A1A1F}
+.q .why{margin:10px 0 0;font-size:15px;color:var(--ink);border-left:4px solid var(--goldl);padding-left:10px}
+.quiz-end{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.quiz-end .kpi{min-width:220px}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.pseudo{font-size:12px}.fig{min-height:260px}}
